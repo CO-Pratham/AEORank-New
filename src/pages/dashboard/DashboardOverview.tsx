@@ -72,7 +72,6 @@ import {
   Lock,
   Check,
   ChevronDown,
-  RefreshCw,
 } from "lucide-react";
 import { LoadingScreen } from "@/components/ui/loading-spinner";
 import { getDomainLogo, generateInitials } from "@/utils/logoUtils";
@@ -801,26 +800,6 @@ const DashboardOverview = () => {
           <h1 className="text-lg font-semibold">Overview</h1>
         </div>
         <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={async () => {
-              console.log('🔄 Manual refresh triggered');
-              try {
-                await Promise.all([
-                  fetchVisibilityData(),
-                  refetchSources(),
-                ]);
-                console.log('✅ Manual refresh completed');
-              } catch (error) {
-                console.error('❌ Manual refresh failed:', error);
-              }
-            }}
-            className="flex items-center gap-2"
-          >
-            <RefreshCw className="w-4 h-4" />
-            Refresh
-          </Button>
           <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-[140px] h-9">
               <SelectValue />
